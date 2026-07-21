@@ -6,15 +6,25 @@ const port = 3000;
 app.get('/', (req, res) => {
   res.send('Hello World!');
 });
-
 app.get("/bomba", (req, res) => {
-    const user = req.query.user;
-    const target = req.query.target || user;
+    try {
+        console.log(req.query);
 
-    if (Math.random() < 0.3) {
-        res.send(`/timeout ${target} 60 💣 BOOM!`);
-    } else {
-        res.send(`💨 ${target} escapou da bomba!`);
+        const user = req.query.user ?? "Anônimo";
+        const target = req.query.target || user;
+
+        if (Math.random() < 0.3) {
+            return res.status(200).send(`/timeout ${target} 60 💣 BOOM!`);
+        }
+
+        return res.status(200).send(`💨 ${target} escapou da bomba!`);
+    }
+    catch (err) {
+        console.error(err);
+
+        return res.status(500).json({
+            erro: err.message
+        });
     }
 });
 
